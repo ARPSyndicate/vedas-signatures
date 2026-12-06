@@ -13,38 +13,38 @@ Most signatures are generated autonomously by **ARPSyndicate's Vulnerability & E
 ## Coverage
 
 <!-- STATS:START -->
-**17,717 unique CVEs covered.** Most carry both a Suricata rule and a Nuclei template; 2,251 destructive or DoS CVEs are network-detection-only — a passive Suricata rule with no active Nuclei check (listed in [SURICATA_ONLY.txt](SURICATA_ONLY.txt)).
+**17,848 unique CVEs covered.** Most carry both a Suricata rule and a Nuclei template; 2,318 destructive or DoS CVEs are network-detection-only — a passive Suricata rule with no active Nuclei check (listed in [SURICATA_ONLY.txt](SURICATA_ONLY.txt)).
 
 | CVE year | Suricata Signatures | Nuclei Signatures |
 | --- | ---: | ---: |
-| 1999 | 8 | 6 |
-| 2000 | 29 | 21 |
+| 1999 | 10 | 8 |
+| 2000 | 34 | 22 |
 | 2001 | 30 | 25 |
-| 2002 | 92 | 87 |
-| 2003 | 80 | 73 |
+| 2002 | 93 | 87 |
+| 2003 | 81 | 74 |
 | 2004 | 206 | 194 |
-| 2005 | 567 | 546 |
+| 2005 | 568 | 547 |
 | 2006 | 1,488 | 1,447 |
-| 2007 | 1,241 | 1,185 |
+| 2007 | 1,243 | 1,187 |
 | 2008 | 2,038 | 1,873 |
-| 2009 | 988 | 878 |
-| 2010 | 773 | 723 |
-| 2011 | 235 | 213 |
-| 2012 | 387 | 347 |
-| 2013 | 291 | 240 |
-| 2014 | 405 | 351 |
-| 2015 | 283 | 247 |
-| 2016 | 186 | 169 |
-| 2017 | 546 | 480 |
-| 2018 | 713 | 632 |
-| 2019 | 586 | 482 |
-| 2020 | 652 | 567 |
-| 2021 | 855 | 765 |
-| 2022 | 803 | 756 |
-| 2023 | 849 | 785 |
+| 2009 | 989 | 878 |
+| 2010 | 777 | 724 |
+| 2011 | 238 | 215 |
+| 2012 | 394 | 349 |
+| 2013 | 299 | 243 |
+| 2014 | 413 | 352 |
+| 2015 | 284 | 247 |
+| 2016 | 191 | 169 |
+| 2017 | 551 | 481 |
+| 2018 | 716 | 632 |
+| 2019 | 587 | 482 |
+| 2020 | 655 | 567 |
+| 2021 | 858 | 767 |
+| 2022 | 805 | 756 |
+| 2023 | 855 | 788 |
 | 2024 | 975 | 856 |
 | 2025 | 769 | 601 |
-| 2026 | 1,713 | 917 |
+| 2026 | 1,752 | 959 |
 <!-- STATS:END -->
 
 ## Layout

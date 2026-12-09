@@ -38,15 +38,19 @@ def render() -> str:
     sur_stems = {f.stem for f in SURICATA_DIR.glob("*/CVE-*.rules")}
     nuc_stems = {f.stem for f in NUCLEI_DIR.glob("*/CVE-*.yaml")}
     total = len(sur_stems | nuc_stems)
+    both = len(sur_stems & nuc_stems)
     network_only = len(sur_stems - nuc_stems)
-    header = f"**{total:,} unique CVEs covered.**"
+    host_only = len(nuc_stems - sur_stems)
+    header = (f"**{total:,} unique CVEs covered.** {both:,} carry both a Suricata rule and a "
+              f"Nuclei template")
+    parts = []
     if network_only:
-        header += (f" Most carry both a Suricata rule and a Nuclei template; "
-                   f"{network_only:,} destructive or DoS CVEs are network-detection-only "
-                   f"— a passive Suricata rule with no active Nuclei check "
-                   f"(listed in [SURICATA_ONLY.txt](SURICATA_ONLY.txt)).")
-    else:
-        header += " Each carries a Suricata rule and a Nuclei template."
+        parts.append(f"{network_only:,} are network-detection-only (a Suricata rule with no Nuclei "
+                     f"template, listed in [SURICATA_ONLY.txt](SURICATA_ONLY.txt))")
+    if host_only:
+        parts.append(f"{host_only:,} are active-check-only (a Nuclei template with no Suricata rule, "
+                     f"listed in [NUCLEI_ONLY.txt](NUCLEI_ONLY.txt))")
+    header += ("; " + " and ".join(parts) + ".") if parts else "."
     lines = [
         START,
         header,
@@ -56,14 +60,34 @@ def render() -> str:
     ]
     for y in years:
         lines.append(f"| {y} | {sur_rules[y]:,} | {nuc_files[y]:,} |")
+    lines.append(f"| **Total** | **{sum(sur_rules.values()):,}** | **{sum(nuc_files.values()):,}** |")
     lines.append(END)
     return "\n".join(lines)
+
+
+def registry_problems() -> list[str]:
+    """The _ONLY registries must list exactly the one-sided CVEs, or the README text lies."""
+    sur = {f.stem for f in SURICATA_DIR.glob("*/CVE-*.rules")}
+    nuc = {f.stem for f in NUCLEI_DIR.glob("*/CVE-*.yaml")}
+    problems = []
+    for name, want in (("SURICATA_ONLY.txt", sur - nuc), ("NUCLEI_ONLY.txt", nuc - sur)):
+        path = REPO_ROOT / name
+        have = {l.strip() for l in path.read_text().splitlines() if l.strip() and not l.startswith("#")} if path.exists() else set()
+        if have != want:
+            problems.append(f"{name} out of sync: {len(want - have)} missing, {len(have - want)} extra")
+    return problems
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
+
+    problems = registry_problems()
+    for p in problems:
+        print(f"WARNING: {p}")
+    if problems and args.check:
+        return 1
 
     text = README.read_text()
     pattern = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)

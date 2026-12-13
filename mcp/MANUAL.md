@@ -2,6 +2,16 @@
 
 This manual covers installation, client setup, catalog updates, draft review and deployment. Commands assume Bash on Linux and run from the `mcp/` directory unless stated otherwise. Start with the [MCP README](README.md) for prerequisites and a short setup.
 
+## Using the agent quickstart
+
+For a populated local catalog, follow the [one-command setup](README.md#connect-a-local-ai-agent). Skip manual staging below. For fixture registration, inspection and approval from `mcp/`, point the CLI at the same database.
+
+```bash
+export VEDAS_DATA="$PWD/data/agent"
+```
+
+The client configuration contains absolute paths. Regenerate it after moving the checkout. If you need to roll back, keep the old snapshot, restore its revision in the client configuration and call `source_sync` with that revision and source `vedas`. Restart the client after changing its configuration and before syncing.
+
 ## Install and choose a transport
 
 From the VEDAS signatures checkout:
@@ -48,6 +58,8 @@ export VEDAS_CHECKOUT="$(git rev-parse --show-toplevel)"
 export VEDAS_DATA="$PWD/data"
 export VEDAS_VEDAS_ROOT="$PWD/snapshots/vedas"
 export VEDAS_VEDAS_REVISIONS="$(git -C "$VEDAS_CHECKOUT" rev-parse --verify HEAD)"
+(
+set -euo pipefail
 snapshot="$VEDAS_VEDAS_ROOT/$VEDAS_VEDAS_REVISIONS"
 mkdir -p "$VEDAS_VEDAS_ROOT"
 mkdir "$snapshot"
@@ -62,6 +74,7 @@ git -C "$VEDAS_CHECKOUT" archive "$VEDAS_VEDAS_REVISIONS" LICENSE NOTICE nuclei 
 )
 chmod -R a-w "$snapshot"
 uv run --locked vedas-mcp sync vedas "$VEDAS_VEDAS_REVISIONS"
+)
 ```
 
 `mkdir "$snapshot"` deliberately fails if that revision is already staged; do not overwrite an existing snapshot. A successful sync returns the revision, manifest digest and indexed file count. Restart the server or client after setting `VEDAS_VEDAS_ROOT` and `VEDAS_VEDAS_REVISIONS`, so it sees the same configuration, then call `source_list` and `signature_search` with `{"source":"vedas","limit":2}`. A stdio client that supplies its own environment must include `VEDAS_DATA`, the absolute `VEDAS_VEDAS_ROOT` and the full `VEDAS_VEDAS_REVISIONS` SHA in its server configuration. `source_sync` can also activate a staged, allowlisted revision from the MCP client. It cannot download arbitrary repositories.

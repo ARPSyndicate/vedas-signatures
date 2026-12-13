@@ -2,29 +2,7 @@
 
 ## Stage and activate a catalog
 
-Start from a trusted local Git checkout of the chosen public repository, verify the full commit against upstream, and stage it under a new directory. The examples use GNU userland and Bash.
-
-Set `VEDAS_CHECKOUT` to the absolute path of the VEDAS signatures Git checkout.
-The revision below is an example; verify and substitute the revision you intend to index.
-
-```sh
-export VEDAS_VEDAS_ROOT="$PWD/snapshots/vedas"
-export VEDAS_VEDAS_REVISIONS=3a39c1dc807a3330fb3f2748fe734d0527304bc1
-snapshot="$VEDAS_VEDAS_ROOT/$VEDAS_VEDAS_REVISIONS"
-mkdir -p "$VEDAS_VEDAS_ROOT"
-mkdir "$snapshot"
-set -o pipefail
-git -C "$VEDAS_CHECKOUT" archive "$VEDAS_VEDAS_REVISIONS" LICENSE NOTICE nuclei suricata |
-  tar -x -C "$snapshot"
-(
-  cd "$snapshot"
-  printf '%s\n' "$VEDAS_VEDAS_REVISIONS" > .revision
-  find nuclei suricata -type f \( -name '*.yaml' -o -name '*.yml' -o -name '*.rules' \) -print |
-    LC_ALL=C sort | xargs -r -d '\n' sha256sum > SHA256SUMS
-)
-chmod -R a-w "$snapshot"
-uv run --locked vedas-mcp sync vedas "$VEDAS_VEDAS_REVISIONS"
-```
+Follow the [manual staging instructions](../MANUAL.md#stage-and-activate-a-vedas-snapshot) for VEDAS. Run commands from `mcp/`.
 
 Keep the service identity able to read the staged files and unable to modify the snapshot or its binding. Set `VEDAS_VEDAS_ROOT=/snapshots/vedas` and the same revision allowlist for Compose. Run local operations against the same SQLite state as the running service. With Compose, use `docker compose exec vedas-mcp vedas-mcp sync vedas <revision>`.
 

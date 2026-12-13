@@ -25,7 +25,7 @@ After initialization, call `tools/call` with JSON-RPC parameters like these. The
 
 Substitute the returned draft ID in these subsequent calls.
 
-```json
+```jsonl
 {"name":"template_lint","arguments":{"draft_id":"<draft-id>"}}
 {"name":"template_safety_audit","arguments":{"draft_id":"<draft-id>"}}
 {"name":"template_validate","arguments":{"draft_id":"<draft-id>"}}

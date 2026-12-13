@@ -80,9 +80,11 @@ nuclei -t nuclei/ -u https://target.example
 
 Only scan systems you are authorised to test.
 
-**MCP:** The optional [MCP service](mcp/README.md) can index pinned signature snapshots,
-search metadata, and help prepare non-invasive detection drafts for local review. It
-does not automatically activate signatures or establish that a detection works.
+## Connect an AI agent
+
+Search signature metadata and compare CVE coverage from a local MCP client.
+Start with the [MCP quickstart](mcp/README.md#connect-a-local-ai-agent)
+or see the [operator manual](mcp/MANUAL.md) for HTTP, Docker and catalog updates.
 
 ## Contributing
 

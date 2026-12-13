@@ -1,0 +1,40 @@
+services:
+  vedas-mcp:
+    build: .
+    environment:
+      VEDAS_TOKEN: ${VEDAS_TOKEN:?Set a strong URL-safe VEDAS_TOKEN in the environment}
+      VEDAS_BIND: 0.0.0.0
+      VEDAS_PORT: "8765"
+      VEDAS_PRIVATE_TRANSPORT: "1"
+      VEDAS_ALLOWED_HOSTS: vedas-mcp:8765,127.0.0.1:8765
+      VEDAS_VEDAS_ROOT: ${VEDAS_VEDAS_ROOT:-}
+      VEDAS_VEDAS_REVISIONS: ${VEDAS_VEDAS_REVISIONS:-}
+      VEDAS_OFFICIAL_ROOT: ${VEDAS_OFFICIAL_ROOT:-}
+      VEDAS_OFFICIAL_REVISIONS: ${VEDAS_OFFICIAL_REVISIONS:-}
+      VEDAS_NVD_ENABLED: "0"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    volumes:
+      - vedas-data:/var/lib/vedas
+      - type: bind
+        source: ${VEDAS_SNAPSHOT_DIR:-./snapshots}
+        target: /snapshots
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8765), 2).close()"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+volumes:
+  vedas-data:
+networks:
+  private:
+    internal: true

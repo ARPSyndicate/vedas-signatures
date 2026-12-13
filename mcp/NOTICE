@@ -1,0 +1,11 @@
+vedas-mcp is an independent, unofficial service. It is unaffiliated with
+ARPSyndicate, ProjectDiscovery and ARTEX.
+
+No upstream signature datasets are distributed with this service.
+Operators staging ARPSyndicate/vedas-signatures must retain its MIT LICENSE
+and NOTICE. ProjectDiscovery's nuclei-templates provides its own MIT
+LICENSE.md, which is retained with the staged official snapshot. The
+optional container build fetches ProjectDiscovery's Nuclei release binary,
+the checksum-pinned asset, and retains the release LICENSE.md with that binary.
+
+The sibling ARTEX contribution follows the upstream AGPL-3.0 license.

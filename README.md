@@ -55,6 +55,7 @@ suricata/<YYYY>/CVE-YYYY-NNNNN.rules   # one file per CVE, one rule per line
 nuclei/<YYYY>/CVE-YYYY-NNNNN.yaml      # one template per CVE
 payloads/                              # self-hosted PoC payloads (SVG/DTD/CSV/…) so checks need no external host
 scripts/                               # validation tooling used by CI (run it locally too)
+mcp/                                   # optional MCP service for signature metadata and offline authoring
 .github/                               # CI workflows, issue forms, PR template
 ```
 
@@ -78,6 +79,10 @@ nuclei -t nuclei/ -u https://target.example
 ```
 
 Only scan systems you are authorised to test.
+
+**MCP:** The optional [MCP service](mcp/README.md) can index pinned signature snapshots,
+search metadata, and help prepare non-invasive detection drafts for local review. It
+does not automatically activate signatures or establish that a detection works.
 
 ## Contributing
 

@@ -10,6 +10,8 @@ This repository is an open, collaborative validation space for CVE detection con
 
 Most signatures are generated autonomously by **ARPSyndicate's Vulnerability & Exploit Data Aggregation System ([VEDAS](https://kenzer.arpsyndicate.io/vedas))**. AI lets us create detection content quickly and at scale from vulnerability and exploit intelligence. Reliable detection still needs **transparency, human review and real-world testing**, so the content is published here for the community to **review, validate, fix and extend** through issues and pull requests.
 
+Using an AI agent? [Connect it to the local VEDAS MCP server](#connect-an-ai-agent-with-mcp) to explore this repository’s signatures.
+
 ## Coverage
 
 <!-- STATS:START -->
@@ -80,11 +82,29 @@ nuclei -t nuclei/ -u https://target.example
 
 Only scan systems you are authorised to test.
 
-## Connect an AI agent
+## Connect an AI agent with MCP
 
-Search signature metadata and compare CVE coverage from a local MCP client.
-Start with the [MCP quickstart](mcp/README.md#connect-a-local-ai-agent)
-or see the [operator manual](mcp/MANUAL.md) for HTTP, Docker and catalog updates.
+The optional [VEDAS Model Context Protocol (MCP) server](mcp/README.md) gives
+AI agents 19 tools to search signature metadata, compare Suricata and Nuclei
+coverage, and test detection drafts against synthetic responses. It runs locally
+without scanning targets. Exporting a draft requires local operator approval.
+
+On Linux with Bash, Git, GNU command-line tools and [uv](https://docs.astral.sh/uv/getting-started/installation/), run this from the repository root.
+
+```bash
+bash mcp/setup-agent.sh
+```
+
+The script installs the locked dependencies, indexes signatures from the current
+Git commit and prints JSON settings. Merge the `vedas-mcp` entry into your
+client’s `mcpServers` configuration, then restart the client. Try asking your agent
+
+> Which VEDAS revision is active? How many CVEs have both a Suricata rule and a Nuclei template in that revision?
+
+The catalog stays on the indexed revision after a Git pull. To refresh it, rerun
+setup and replace the client entry with the new settings. See the
+[agent quickstart](mcp/README.md#connect-a-local-ai-agent) for client setup or
+the [operator manual](mcp/MANUAL.md) for authenticated HTTP, Docker and troubleshooting.
 
 ## Contributing
 

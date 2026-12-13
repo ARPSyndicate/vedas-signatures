@@ -1,0 +1,15 @@
+id: synthetic-product
+info:
+  name: Synthetic Product Identification
+  author: fixture
+  severity: info
+  tags: product,example
+  classification:
+    cve-id: CVE-2099-1000
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/version"
+    matchers:
+      - type: word
+        words: ['Synthetic Product 1.2']

@@ -1,0 +1,7 @@
+{
+  "fixture_id": "product-present",
+  "path": "/version",
+  "status": 200,
+  "body": "Synthetic Product 1.2",
+  "headers": "Content-Type: text/plain"
+}

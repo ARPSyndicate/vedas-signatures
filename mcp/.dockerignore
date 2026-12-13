@@ -1,0 +1,12 @@
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!NOTICE
+!src/
+!src/**
+!deploy/
+!deploy/install_validator.py
+**/__pycache__/
+**/*.pyc

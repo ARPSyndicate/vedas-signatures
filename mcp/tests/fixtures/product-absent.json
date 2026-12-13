@@ -1,0 +1,7 @@
+{
+  "fixture_id": "product-absent",
+  "path": "/version",
+  "status": 200,
+  "body": "Generic Product 2.0",
+  "headers": "Content-Type: text/plain"
+}

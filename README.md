@@ -15,39 +15,39 @@ Using an AI agent? [Connect it to the local VEDAS MCP server](#connect-an-ai-age
 ## Coverage
 
 <!-- STATS:START -->
-**17,824 unique CVEs covered.** 13,098 carry both a Suricata rule and a Nuclei template; 3,288 are network-detection-only (a Suricata rule with no Nuclei template, listed in [SURICATA_ONLY.txt](SURICATA_ONLY.txt)) and 1,438 are active-check-only (a Nuclei template with no Suricata rule, listed in [NUCLEI_ONLY.txt](NUCLEI_ONLY.txt)).
+**17,934 unique CVEs covered.** 13,118 carry both a Suricata rule and a Nuclei template; 3,365 are network-detection-only (a Suricata rule with no Nuclei template, listed in [SURICATA_ONLY.txt](SURICATA_ONLY.txt)) and 1,451 are active-check-only (a Nuclei template with no Suricata rule, listed in [NUCLEI_ONLY.txt](NUCLEI_ONLY.txt)).
 
 | CVE year | Suricata Signatures | Nuclei Signatures |
 | --- | ---: | ---: |
-| 1999 | 10 | 8 |
-| 2000 | 34 | 22 |
+| 1999 | 11 | 9 |
+| 2000 | 35 | 25 |
 | 2001 | 30 | 25 |
-| 2002 | 92 | 87 |
+| 2002 | 93 | 88 |
 | 2003 | 83 | 74 |
 | 2004 | 206 | 193 |
-| 2005 | 568 | 536 |
+| 2005 | 569 | 536 |
 | 2006 | 1,486 | 1,432 |
 | 2007 | 1,241 | 1,171 |
-| 2008 | 2,032 | 1,850 |
-| 2009 | 983 | 863 |
-| 2010 | 675 | 710 |
+| 2008 | 2,036 | 1,852 |
+| 2009 | 986 | 865 |
+| 2010 | 676 | 711 |
 | 2011 | 223 | 201 |
 | 2012 | 374 | 322 |
-| 2013 | 283 | 210 |
+| 2013 | 284 | 211 |
 | 2014 | 383 | 297 |
 | 2015 | 249 | 214 |
-| 2016 | 150 | 139 |
-| 2017 | 481 | 419 |
-| 2018 | 616 | 498 |
-| 2019 | 479 | 390 |
-| 2020 | 535 | 466 |
-| 2021 | 658 | 668 |
-| 2022 | 575 | 684 |
-| 2023 | 686 | 718 |
-| 2024 | 774 | 751 |
-| 2025 | 787 | 594 |
-| 2026 | 1,949 | 994 |
-| **Total** | **16,642** | **14,536** |
+| 2016 | 152 | 139 |
+| 2017 | 484 | 420 |
+| 2018 | 619 | 500 |
+| 2019 | 480 | 390 |
+| 2020 | 542 | 467 |
+| 2021 | 662 | 668 |
+| 2022 | 577 | 684 |
+| 2023 | 689 | 719 |
+| 2024 | 775 | 752 |
+| 2025 | 790 | 595 |
+| 2026 | 2,011 | 1,009 |
+| **Total** | **16,746** | **14,569** |
 <!-- STATS:END -->
 
 ## Layout

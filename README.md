@@ -15,39 +15,39 @@ Using an AI agent? [Connect it to the local VEDAS MCP server](#connect-an-ai-age
 ## Coverage
 
 <!-- STATS:START -->
-**17,934 unique CVEs covered.** 13,118 carry both a Suricata rule and a Nuclei template; 3,365 are network-detection-only (a Suricata rule with no Nuclei template, listed in [SURICATA_ONLY.txt](SURICATA_ONLY.txt)) and 1,451 are active-check-only (a Nuclei template with no Suricata rule, listed in [NUCLEI_ONLY.txt](NUCLEI_ONLY.txt)).
+**20,028 unique CVEs covered.** 13,820 carry both a Suricata rule and a Nuclei template; 4,685 are network-detection-only (a Suricata rule with no Nuclei template, listed in [SURICATA_ONLY.txt](SURICATA_ONLY.txt)) and 1,523 are active-check-only (a Nuclei template with no Suricata rule, listed in [NUCLEI_ONLY.txt](NUCLEI_ONLY.txt)).
 
 | CVE year | Suricata Signatures | Nuclei Signatures |
 | --- | ---: | ---: |
-| 1999 | 11 | 9 |
-| 2000 | 35 | 25 |
-| 2001 | 30 | 25 |
-| 2002 | 93 | 88 |
-| 2003 | 83 | 74 |
-| 2004 | 206 | 193 |
-| 2005 | 569 | 536 |
-| 2006 | 1,486 | 1,432 |
-| 2007 | 1,241 | 1,171 |
-| 2008 | 2,036 | 1,852 |
-| 2009 | 986 | 865 |
-| 2010 | 676 | 711 |
-| 2011 | 223 | 201 |
-| 2012 | 374 | 322 |
-| 2013 | 284 | 211 |
-| 2014 | 383 | 297 |
-| 2015 | 249 | 214 |
-| 2016 | 152 | 139 |
-| 2017 | 484 | 420 |
-| 2018 | 619 | 500 |
-| 2019 | 480 | 390 |
-| 2020 | 542 | 467 |
-| 2021 | 662 | 668 |
-| 2022 | 577 | 684 |
-| 2023 | 689 | 719 |
-| 2024 | 775 | 752 |
+| 1999 | 56 | 28 |
+| 2000 | 82 | 43 |
+| 2001 | 80 | 49 |
+| 2002 | 165 | 125 |
+| 2003 | 126 | 96 |
+| 2004 | 292 | 240 |
+| 2005 | 727 | 598 |
+| 2006 | 1,735 | 1,531 |
+| 2007 | 1,421 | 1,267 |
+| 2008 | 2,131 | 1,894 |
+| 2009 | 1,049 | 891 |
+| 2010 | 709 | 724 |
+| 2011 | 255 | 209 |
+| 2012 | 422 | 341 |
+| 2013 | 324 | 219 |
+| 2014 | 438 | 313 |
+| 2015 | 315 | 236 |
+| 2016 | 174 | 151 |
+| 2017 | 538 | 441 |
+| 2018 | 736 | 543 |
+| 2019 | 580 | 412 |
+| 2020 | 642 | 498 |
+| 2021 | 740 | 673 |
+| 2022 | 651 | 698 |
+| 2023 | 784 | 736 |
+| 2024 | 836 | 762 |
 | 2025 | 790 | 595 |
-| 2026 | 2,011 | 1,009 |
-| **Total** | **16,746** | **14,569** |
+| 2026 | 2,071 | 1,030 |
+| **Total** | **18,869** | **15,343** |
 <!-- STATS:END -->
 
 ## Layout
